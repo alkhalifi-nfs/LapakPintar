@@ -29,3 +29,12 @@ int? parseAngka(String s) {
   final v = int.parse(t);
   return v > kAngkaMaks ? null : v;
 }
+
+/// Batas atas sumbu Y grafik omzet; tidak pernah 0 agar grafik tetap tampil.
+double chartMaxY(List<dynamic> data) {
+  var maks = 0;
+  for (final d in data) {
+    if (d.omzet > maks) maks = d.omzet as int;
+  }
+  return maks == 0 ? 10000 : maks * 1.2;
+}

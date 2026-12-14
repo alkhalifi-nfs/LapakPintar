@@ -5,18 +5,18 @@ import 'package:sqflite/sqflite.dart';
 class DbHelper {
   DbHelper({DatabaseFactory? factory, String? path})
       : _factory = factory ?? databaseFactory,
-        _path = path;
+        _jalur = path;
 
   static const String namaDb = 'lapak_pintar.db';
 
   final DatabaseFactory _factory;
-  final String? _path;
+  final String? _jalur;
   Database? _db;
 
   Future<Database> get database async => _db ??= await _buka();
 
   Future<Database> _buka() async {
-    final path = _path ?? p.join(await _factory.getDatabasesPath(), namaDb);
+    final path = _jalur ?? p.join(await _factory.getDatabasesPath(), namaDb);
     return _factory.openDatabase(
       path,
       options: OpenDatabaseOptions(version: 1, onCreate: _buatTabel),
