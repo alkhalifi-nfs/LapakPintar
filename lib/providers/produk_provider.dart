@@ -28,10 +28,18 @@ class ProdukProvider extends ChangeNotifier {
       _semua.where((p) => p.status != StatusStok.aman).toList()
         ..sort((a, b) => a.stok.compareTo(b.stok));
 
+  int _generasi = 0;
+
+  /// Memuat ulang data. Jika ada pemuatan yang lebih baru (mis. pengguna
+  /// mengetik cepat), hasil pemuatan lama dibuang agar tidak menimpa.
   Future<void> load() async {
-    _semua = await _repo.getAll();
-    _produk = await _repo.getAll(
+    final gen = ++_generasi;
+    final semua = await _repo.getAll();
+    final produk = await _repo.getAll(
         query: _query, kategori: _kategori, hanyaMenipis: _filterMenipis);
+    if (gen != _generasi) return;
+    _semua = semua;
+    _produk = produk;
     _memuat = false;
     notifyListeners();
   }
