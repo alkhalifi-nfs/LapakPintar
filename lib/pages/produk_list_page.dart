@@ -38,6 +38,7 @@ class _ProdukListPageState extends State<ProdukListPage> {
           child: TextField(
             controller: _cari,
             onChanged: prov.setQuery,
+            onTapOutside: (_) => FocusScope.of(context).unfocus(),
             decoration: InputDecoration(
               hintText: 'Cari nama produk...',
               prefixIcon: const Icon(Icons.search),
@@ -63,7 +64,12 @@ class _ProdukListPageState extends State<ProdukListPage> {
                 label: const Text('Stok Menipis'),
                 avatar: const Icon(Icons.warning_amber_rounded, size: 18, color: kOranye),
                 selected: prov.filterMenipis,
-                onSelected: (_) => prov.toggleMenipis(),
+                showCheckmark: false,
+                selectedColor: kOranye.withValues(alpha: 0.18),
+                onSelected: (_) {
+                  FocusScope.of(context).unfocus();
+                  prov.toggleMenipis();
+                },
               ),
               const SizedBox(width: 8),
               ChoiceChip(

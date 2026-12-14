@@ -71,6 +71,7 @@ class _CatatPenjualanPageState extends State<CatatPenjualanPage> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: TextField(
             onChanged: (v) => setState(() => _cari = v),
+            onTapOutside: (_) => FocusScope.of(context).unfocus(),
             decoration: const InputDecoration(
                 hintText: 'Cari produk yang dibeli...', prefixIcon: Icon(Icons.search)),
           ),

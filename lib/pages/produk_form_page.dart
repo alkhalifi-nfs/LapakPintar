@@ -53,14 +53,16 @@ class _ProdukFormPageState extends State<ProdukFormPage> {
       (v == null || v.trim().isEmpty) ? 'Nama produk wajib diisi' : null;
 
   static String? validasiHarga(String? v) {
-    final n = parseAngka(v ?? '');
+    if (v == null || v.trim().isEmpty) return 'Harga wajib diisi';
+    final n = parseAngka(v);
     if (n == null) return 'Harga harus berupa angka';
     if (n <= 0) return 'Harga harus lebih dari 0';
     return null;
   }
 
   static String? Function(String?) validasiNonNegatif(String label) => (v) {
-        if (parseAngka(v ?? '') == null) return '$label harus angka 0 atau lebih';
+        if (v == null || v.trim().isEmpty) return '$label wajib diisi';
+        if (parseAngka(v) == null) return 'Harus angka ≥ 0';
         return null;
       };
 
