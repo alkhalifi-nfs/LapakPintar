@@ -53,6 +53,7 @@ void main() {
 
   test('chartMaxY tidak pernah 0', () {
     expect(chartMaxY([OmzetHarian(DateTime(2026), 0)]), 10000);
-    expect(chartMaxY([OmzetHarian(DateTime(2026), 50000)]), 60000);
+    expect(chartMaxY([OmzetHarian(DateTime(2026), 50000)]), 80000);
+    expect(chartMaxY([OmzetHarian(DateTime(2026), 265000)]), 400000);
   });
 }

@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 IconData ikonKategori(String k) => switch (k) {
       'Makanan' => Icons.lunch_dining,
       'Minuman' => Icons.local_drink,
-      'Sembako' => Icons.rice_bowl,
+      'Sembako' => Icons.shopping_basket,
       'Kebutuhan Rumah' => Icons.cleaning_services,
-      _ => Icons.category,
+      _ => Icons.widgets,
     };
 
 Color warnaKategori(String k) => switch (k) {

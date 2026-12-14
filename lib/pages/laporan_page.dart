@@ -103,7 +103,10 @@ class _GrafikOmzet extends StatelessWidget {
   final List<OmzetHarian> data;
 
   static String _singkat(double v) {
-    if (v >= 1000000) return '${(v / 1000000).toStringAsFixed(1)}jt';
+    if (v >= 1000000) {
+      final jt = v / 1000000;
+      return '${jt == jt.roundToDouble() ? jt.toInt() : jt.toStringAsFixed(1)}jt';
+    }
     if (v >= 1000) return '${(v / 1000).round()}rb';
     return v.toInt().toString();
   }
@@ -130,7 +133,7 @@ class _GrafikOmzet extends StatelessWidget {
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 40,
+              reservedSize: 48,
               interval: maxY / 4,
               getTitlesWidget: (v, meta) =>
                   SideTitleWidget(meta: meta, child: Text(_singkat(v), style: teks)),

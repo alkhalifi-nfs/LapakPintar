@@ -30,11 +30,19 @@ int? parseAngka(String s) {
   return v > kAngkaMaks ? null : v;
 }
 
-/// Batas atas sumbu Y grafik omzet; tidak pernah 0 agar grafik tetap tampil.
+/// Batas atas sumbu Y grafik omzet, dibulatkan agar 4 garis bantu bernilai
+/// rapi (mis. 20rb, 40rb, ...). Tidak pernah 0 agar grafik tetap tampil.
 double chartMaxY(List<dynamic> data) {
   var maks = 0;
   for (final d in data) {
     if (d.omzet > maks) maks = d.omzet as int;
   }
-  return maks == 0 ? 10000 : maks * 1.2;
+  if (maks == 0) return 10000;
+  final kasar = maks * 1.1 / 4;
+  var pangkat = 1.0;
+  while (pangkat * 10 <= kasar) {
+    pangkat *= 10;
+  }
+  final langkah = [1.0, 2.0, 2.5, 5.0, 10.0].map((k) => k * pangkat).firstWhere((v) => v >= kasar);
+  return langkah * 4;
 }

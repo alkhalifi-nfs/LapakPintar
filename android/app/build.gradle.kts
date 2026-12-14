@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.lapakpintar.lapak_pintar"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
