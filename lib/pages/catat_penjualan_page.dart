@@ -156,9 +156,12 @@ class _PanelBawah extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
           child: p == null
-              ? const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Text('Pilih produk terlebih dahulu', textAlign: TextAlign.center),
+              ? const SizedBox(
+                  width: double.infinity,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: Text('Pilih produk terlebih dahulu', textAlign: TextAlign.center),
+                  ),
                 )
               : Column(mainAxisSize: MainAxisSize.min, children: [
                   Row(children: [
